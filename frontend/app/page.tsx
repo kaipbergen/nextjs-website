@@ -375,7 +375,7 @@ export default function Home() {
             Start Free Trial
           </a>
         </div>
-      </section>``
+      </section>
     </div>
   );
 }
