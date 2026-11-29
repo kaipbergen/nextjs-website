@@ -17,6 +17,13 @@ export default function Home() {
   useEffect(() => {
     const handleScroll = () => {
       const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+      // When the page is too short to scroll, totalScroll is 0 and the
+      // division below would produce NaN, which renders as an invalid
+      // `width: NaN%` on the progress bar.
+      if (totalScroll <= 0) {
+        setScrollProgress(0);
+        return;
+      }
       const currentProgress = window.scrollY;
       const progress = (currentProgress / totalScroll) * 100;
       setScrollProgress(progress);

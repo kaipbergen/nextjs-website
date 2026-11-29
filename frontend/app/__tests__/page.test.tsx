@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import Home from "../page";
 
 describe("Home page", () => {
@@ -14,5 +14,38 @@ describe("Home page", () => {
   it("does not render stray markdown code-fence artifacts", () => {
     const { container } = render(<Home />);
     expect(container.textContent).not.toMatch(/```/);
+  });
+
+  it("keeps the scroll progress bar at a valid width when the page isn't scrollable", () => {
+    const originalInnerHeight = window.innerHeight;
+    const originalScrollHeight = Object.getOwnPropertyDescriptor(
+      document.documentElement,
+      "scrollHeight"
+    );
+
+    // A page exactly as tall as the viewport has no scroll range, so
+    // totalScroll (scrollHeight - innerHeight) is 0. Without a guard this
+    // divides by zero, and the resulting "width: NaN%" is an invalid CSS
+    // value that the DOM silently drops - leaving the bar with no width
+    // style at all instead of a sane "0%".
+    Object.defineProperty(window, "innerHeight", { value: 600, configurable: true });
+    Object.defineProperty(document.documentElement, "scrollHeight", {
+      value: 600,
+      configurable: true,
+    });
+
+    const { container } = render(<Home />);
+    fireEvent.scroll(window);
+
+    const progressBar = container.querySelector<HTMLElement>(".bg-blue-600.h-1");
+    expect(progressBar?.style.width).toBe("0%");
+
+    Object.defineProperty(window, "innerHeight", {
+      value: originalInnerHeight,
+      configurable: true,
+    });
+    if (originalScrollHeight) {
+      Object.defineProperty(document.documentElement, "scrollHeight", originalScrollHeight);
+    }
   });
 });
