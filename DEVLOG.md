@@ -1,5 +1,37 @@
 # Dev Log
 
+## 2026-12-03
+
+- Removed `app/components/navigation/*` (MainNav, MobileMenu, Navigation,
+  types) and `app/components/TopNav.tsx`: none of them were imported
+  anywhere, and their content (a generic "LOGO", example.com contact
+  details, a Programs/About/Resources menu) didn't match the actual
+  site, so they were leftover scaffolding rather than a real
+  alternative implementation.
+- Fixed the mobile nav: the hamburger button in `layout.tsx` rendered
+  an icon but had no `onClick`, so it did nothing on a touch device -
+  there was no way to reach SAT Prep/IELTS/Universities/Community/Login
+  from the header once the desktop menu was hidden below the `md`
+  breakpoint. Added `app/components/MobileNav.tsx`, a small client
+  component that toggles a dropdown panel with the same links, and
+  extracted `app/nav-links.ts` so the desktop and mobile menus share
+  one list instead of the links being typed out twice. Covered with a
+  test for open/close and per-link-click-closes behavior.
+
+### Ideas for next time
+
+- The footer's "Quick Links"/"Community" lists overlap with the header
+  links but use different label text (e.g. "SAT Prep" vs. "SAT
+  Preparation"), so they weren't folded into `nav-links.ts` - worth
+  deciding on one canonical label set if the footer copy doesn't need
+  to stay distinct.
+- `app/page.tsx` still hardcodes all marketing copy (pricing, FAQ,
+  testimonials) inline; pulling that into typed data objects would
+  make it easier to update without touching JSX.
+- No tests yet cover `app/layout.tsx` itself (header/footer links,
+  desktop nav rendering) - only the extracted `MobileNav` component is
+  tested directly.
+
 ## 2026-11-29
 
 - Fixed the homepage dark mode toggle: `tailwind.config.ts` had no

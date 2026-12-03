@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Link from 'next/link';
+import MobileNav from './components/MobileNav';
+import { primaryNavLinks } from './nav-links';
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,20 +30,17 @@ export default function RootLayout({
     <html lang="en">
     <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
         <header className="sticky top-0 z-50 w-full border-b bg-white/95 backdrop-blur supports-[backdrop-filter]:bg-white/60">
-        <nav className="container mx-auto px-4 h-16 flex items-center justify-between">
+        <nav className="relative container mx-auto px-4 h-16 flex items-center justify-between">
             <Link href="/" className="font-bold text-xl">YBM</Link>
             <div className="hidden md:flex items-center space-x-8">
-            <a href="/sat" className="hover:text-blue-600 transition-colors">SAT Prep</a>
-            <a href="/ielts" className="hover:text-blue-600 transition-colors">IELTS</a>
-            <a href="/universities" className="hover:text-blue-600 transition-colors">Universities</a>
-            <a href="/community" className="hover:text-blue-600 transition-colors">Community</a>
-            <a href="/login" className="px-4 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-colors">Login</a>
+            {primaryNavLinks.map((link) => (
+                <Link key={link.href} href={link.href} className="hover:text-blue-600 transition-colors">
+                {link.label}
+                </Link>
+            ))}
+            <Link href="/login" className="px-4 py-2 rounded-full bg-blue-600 text-white hover:bg-blue-700 transition-colors">Login</Link>
             </div>
-            <button className="md:hidden" aria-label="Menu">
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-            </button>
+            <MobileNav links={primaryNavLinks} />
         </nav>
         </header>
         <main className="min-h-screen">
