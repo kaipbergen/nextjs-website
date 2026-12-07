@@ -56,24 +56,24 @@ export default function RootLayout({
             <div>
                 <h4 className="font-semibold mb-4">Quick Links</h4>
                 <ul className="space-y-2">
-                <li><a href="/sat" className="text-gray-600 hover:text-blue-600">SAT Preparation</a></li>
-                <li><a href="/ielts" className="text-gray-600 hover:text-blue-600">IELTS Training</a></li>
-                <li><a href="/universities" className="text-gray-600 hover:text-blue-600">University Guide</a></li>
+                <li><Link href="/sat" className="text-gray-600 hover:text-blue-600">SAT Preparation</Link></li>
+                <li><Link href="/ielts" className="text-gray-600 hover:text-blue-600">IELTS Training</Link></li>
+                <li><Link href="/universities" className="text-gray-600 hover:text-blue-600">University Guide</Link></li>
                 </ul>
             </div>
             <div>
                 <h4 className="font-semibold mb-4">Community</h4>
                 <ul className="space-y-2">
-                <li><a href="/community" className="text-gray-600 hover:text-blue-600">Forums</a></li>
-                <li><a href="/community/events" className="text-gray-600 hover:text-blue-600">Events</a></li>
-                <li><a href="/blog" className="text-gray-600 hover:text-blue-600">Blog</a></li>
+                <li><Link href="/community" className="text-gray-600 hover:text-blue-600">Forums</Link></li>
+                <li><Link href="/community/events" className="text-gray-600 hover:text-blue-600">Events</Link></li>
+                <li><Link href="/blog" className="text-gray-600 hover:text-blue-600">Blog</Link></li>
                 </ul>
             </div>
             <div>
                 <h4 className="font-semibold mb-4">Contact</h4>
                 <ul className="space-y-2">
-                <li><a href="/contact" className="text-gray-600 hover:text-blue-600">Get in Touch</a></li>
-                <li><a href="/support" className="text-gray-600 hover:text-blue-600">Support</a></li>
+                <li><Link href="/contact" className="text-gray-600 hover:text-blue-600">Get in Touch</Link></li>
+                <li><Link href="/support" className="text-gray-600 hover:text-blue-600">Support</Link></li>
                 </ul>
             </div>
             </div>
