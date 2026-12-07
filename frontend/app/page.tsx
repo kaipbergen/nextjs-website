@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { useState, useEffect } from "react";
 import CountUp from "react-countup";
 import { HiPlay, HiMoon, HiSun } from "react-icons/hi";
@@ -125,12 +126,12 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row gap-4">
-                <a
+                <Link
                   href="/register"
                   className="inline-flex items-center justify-center px-6 py-3 border border-transparent text-base font-medium rounded-full text-white bg-blue-600 hover:bg-blue-700 transition-colors"
                 >
                   Get Started Free
-                </a>
+                </Link>
                 <a
                   href="#features"
                   className="inline-flex items-center justify-center px-6 py-3 border border-slate-300 text-base font-medium rounded-full text-slate-700 bg-white hover:bg-slate-50 transition-colors"
@@ -189,27 +190,27 @@ export default function Home() {
               <p className="text-black dark:text-white mb-6">
                 Comprehensive SAT prep program with practice tests, video lessons, and personalized study plans.
               </p>
-              <a href="/sat-prep" className="text-blue-600 font-medium hover:text-blue-700">
+              <Link href="/sat-prep" className="text-blue-600 font-medium hover:text-blue-700">
                 Learn More →
-              </a>
+              </Link>
             </div>
             <div className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-100">
               <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">IELTS Training</h3>
               <p className="text-black dark:text-white mb-6">
                 Expert-led IELTS preparation covering all sections with mock tests and speaking practice.
               </p>
-              <a href="/ielts-prep" className="text-blue-600 font-medium hover:text-blue-700">
+              <Link href="/ielts-prep" className="text-blue-600 font-medium hover:text-blue-700">
                 Learn More →
-              </a>
+              </Link>
             </div>
             <div className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-100">
               <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">University Admissions</h3>
               <p className="text-black dark:text-white mb-6">
                 End-to-end support for university applications, including essay reviews and interview prep.
               </p>
-              <a href="/admissions" className="text-blue-600 font-medium hover:text-blue-700">
+              <Link href="/admissions" className="text-blue-600 font-medium hover:text-blue-700">
                 Learn More →
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -278,9 +279,9 @@ export default function Home() {
                   Basic support
                 </li>
               </ul>
-              <a href="/signup" className="block text-center px-6 py-3 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition-colors">
+              <Link href="/signup" className="block text-center px-6 py-3 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition-colors">
                 Get Started
-              </a>
+              </Link>
             </div>
             <div className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border-2 border-blue-600">
               <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">Premium</h3>
@@ -307,9 +308,9 @@ export default function Home() {
                   Priority support
                 </li>
               </ul>
-              <a href="/signup" className="block text-center px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors">
+              <Link href="/signup" className="block text-center px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors">
                 Get Started
-              </a>
+              </Link>
             </div>
             <div className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-100">
               <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">Elite</h3>
@@ -336,9 +337,9 @@ export default function Home() {
                   24/7 support
                 </li>
               </ul>
-              <a href="/signup" className="block text-center px-6 py-3 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition-colors">
+              <Link href="/signup" className="block text-center px-6 py-3 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition-colors">
                 Get Started
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -375,12 +376,12 @@ export default function Home() {
       <section className="bg-blue-600 text-white py-20">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl font-bold mb-8">Ready to Begin Your Journey?</h2>
-          <a
+          <Link
             href="/register"
             className="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-blue-600 bg-white hover:bg-gray-100 transition-colors"
           >
             Start Free Trial
-          </a>
+          </Link>
         </div>
       </section>
     </div>
