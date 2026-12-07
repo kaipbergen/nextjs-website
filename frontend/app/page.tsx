@@ -90,6 +90,7 @@ export default function Home() {
       {/* Dark mode toggle */}
       <button
         onClick={() => setDarkMode(!darkMode)}
+        aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}
         className="fixed top-4 right-4 p-2 rounded-full bg-white dark:bg-slate-800 z-50 shadow-lg"
       >
         {darkMode ? <HiSun className="w-6 h-6" /> : <HiMoon className="w-6 h-6" />}

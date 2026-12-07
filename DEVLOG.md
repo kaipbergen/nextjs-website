@@ -1,5 +1,49 @@
 # Dev Log
 
+## 2026-12-07
+
+- Found and fixed a basePath bug affecting every internal link outside the
+  header: `next.config.ts` sets `basePath`/`assetPrefix` to
+  `/nextjs-website` for production builds (the site deploys to GitHub Pages
+  under that subpath), and only `next/link`'s `<Link>` applies that prefix
+  automatically - a hand-written `<a href="/...">` never gets it. The
+  header already used `<Link>`, but the footer (`app/layout.tsx`) and the
+  entire homepage (`app/page.tsx`: hero CTA, Programs "Learn More" links,
+  all three pricing "Get Started" buttons, final CTA) used raw `<a>` tags,
+  so effectively every call-to-action and footer link 404s once deployed.
+  Switched them all to `<Link>` (left the in-page `#features` hash anchor
+  as a plain `<a>`, since it has no path for basePath to apply to) and
+  verified against a real `npm run build` that `out/index.html` now
+  contains the `/nextjs-website/...`-prefixed hrefs.
+- Added regression tests for the above: `layout-basepath.test.tsx` and
+  `page-basepath.test.tsx` set `__NEXT_ROUTER_BASEPATH` (the env var
+  `next/link` reads for the prefix, read once at first import) before
+  rendering, and assert the links pick it up; both fail against the old
+  `<a>` markup. Also added `layout.test.tsx`, since `app/layout.tsx` itself
+  (header/footer links, child content) had no direct test coverage at all.
+- Added the dark-mode toggle button's missing `aria-label` (it rendered as
+  an icon-only, unlabeled button) and a test asserting the actual DOM
+  effect - the `dark` class appearing on `<html>` after a click and coming
+  back off after a second click - which was still an open gap from the
+  2026-11-29 entry below.
+
+### Ideas for next time
+
+- `app/page.tsx` still hardcodes all marketing copy (pricing, FAQ,
+  testimonials, stats) inline; pulling that into typed data objects would
+  make it easier to update without touching JSX - still the biggest
+  remaining cleanup in that file.
+- The footer's "Quick Links"/"Community" labels still don't match the
+  header's `nav-links.ts` labels (e.g. "SAT Prep" vs. "SAT Preparation");
+  worth deciding on one canonical label set if the footer copy doesn't
+  need to stay distinct.
+- No CI job runs `npm run build` with `NODE_ENV=production` specifically,
+  which is the one thing that would have caught the basePath bug above
+  without reading the generated HTML by hand - worth checking whether the
+  existing `ci.yml` build step already sets that (Next defaults `build` to
+  production mode, so it likely does, but it's worth confirming explicitly
+  rather than assuming).
+
 ## 2026-12-03
 
 - Removed `app/components/navigation/*` (MainNav, MobileMenu, Navigation,

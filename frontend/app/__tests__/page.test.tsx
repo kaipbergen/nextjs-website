@@ -48,4 +48,19 @@ describe("Home page", () => {
       Object.defineProperty(document.documentElement, "scrollHeight", originalScrollHeight);
     }
   });
+
+  it("toggles the dark class on <html> when the dark mode button is clicked", () => {
+    document.documentElement.classList.remove("dark");
+    render(<Home />);
+
+    const toggle = screen.getByRole("button", { name: "Switch to dark mode" });
+    expect(document.documentElement).not.toHaveClass("dark");
+
+    fireEvent.click(toggle);
+    expect(document.documentElement).toHaveClass("dark");
+    expect(screen.getByRole("button", { name: "Switch to light mode" })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Switch to light mode" }));
+    expect(document.documentElement).not.toHaveClass("dark");
+  });
 });
