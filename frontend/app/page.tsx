@@ -8,6 +8,13 @@ import { HiPlay, HiMoon, HiSun } from "react-icons/hi";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { programs, pricingPlans, testimonials, faqs } from "./home-content";
+
+const CheckIcon = () => (
+  <svg className="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+  </svg>
+);
 
 export default function Home() {
   const [darkMode, setDarkMode] = useState<boolean>(false);
@@ -186,33 +193,18 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 text-black dark:text-white">Our Programs</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-100">
-              <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">SAT Preparation</h3>
-              <p className="text-black dark:text-white mb-6">
-                Comprehensive SAT prep program with practice tests, video lessons, and personalized study plans.
-              </p>
-              <Link href="/sat-prep" className="text-blue-600 font-medium hover:text-blue-700">
-                Learn More →
-              </Link>
-            </div>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-100">
-              <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">IELTS Training</h3>
-              <p className="text-black dark:text-white mb-6">
-                Expert-led IELTS preparation covering all sections with mock tests and speaking practice.
-              </p>
-              <Link href="/ielts-prep" className="text-blue-600 font-medium hover:text-blue-700">
-                Learn More →
-              </Link>
-            </div>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-100">
-              <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">University Admissions</h3>
-              <p className="text-black dark:text-white mb-6">
-                End-to-end support for university applications, including essay reviews and interview prep.
-              </p>
-              <Link href="/admissions" className="text-blue-600 font-medium hover:text-blue-700">
-                Learn More →
-              </Link>
-            </div>
+            {programs.map((program) => (
+              <div
+                key={program.title}
+                className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-100"
+              >
+                <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">{program.title}</h3>
+                <p className="text-black dark:text-white mb-6">{program.description}</p>
+                <Link href={program.href} className="text-blue-600 font-medium hover:text-blue-700">
+                  Learn More →
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -222,30 +214,18 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">Student Success Stories</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-            <div className="bg-white p-6 rounded-lg shadow-lg">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-slate-100 dark:bg-slate-700 rounded-full mr-4"></div>
-                <div>
-                  <h3 className="font-semibold">Sarah Johnson</h3>
-                  <p className="text-slate-700 dark:text-slate-300">SAT Score: 1550</p>
+            {testimonials.map((testimonial) => (
+              <div key={testimonial.name} className="bg-white p-6 rounded-lg shadow-lg">
+                <div className="flex items-center mb-4">
+                  <div className="w-12 h-12 bg-slate-100 dark:bg-slate-700 rounded-full mr-4"></div>
+                  <div>
+                    <h3 className="font-semibold">{testimonial.name}</h3>
+                    <p className="text-slate-700 dark:text-slate-300">{testimonial.achievement}</p>
+                  </div>
                 </div>
+                <p className="text-slate-800 dark:text-slate-300">&quot;{testimonial.quote}&quot;</p>
               </div>
-              <p className="text-slate-800 dark:text-slate-300">
-                &quot;The SAT prep program was instrumental in helping me achieve my target score. The personalized study plan and practice tests made all the difference.&quot;
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-lg">
-              <div className="flex items-center mb-4">
-                <div className="w-12 h-12 bg-slate-100 dark:bg-slate-700 rounded-full mr-4"></div>
-                <div>
-                  <h3 className="font-semibold">Michael Chen</h3>
-                  <p className="text-slate-700 dark:text-slate-300">IELTS Band: 8.0</p>
-                </div>
-              </div>
-              <p className="text-slate-800 dark:text-slate-300">
-                &quot;The IELTS training program provided comprehensive coverage of all sections. The speaking practice sessions were particularly helpful.&quot;
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -255,93 +235,40 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12 text-black dark:text-white">Pricing Plans</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-100">
-              <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">Basic</h3>
-              <p className="text-4xl font-bold text-black dark:text-white mb-6">
-                $99<span className="text-lg text-black dark:text-white">/month</span>
-              </p>
-              <ul className="space-y-3 mb-6 text-black dark:text-white">
-                <li className="flex items-center">
-                  <svg className="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  Access to study materials
-                </li>
-                <li className="flex items-center">
-                  <svg className="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  Practice tests
-                </li>
-                <li className="flex items-center">
-                  <svg className="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  Basic support
-                </li>
-              </ul>
-              <Link href="/signup" className="block text-center px-6 py-3 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition-colors">
-                Get Started
-              </Link>
-            </div>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border-2 border-blue-600">
-              <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">Premium</h3>
-              <p className="text-4xl font-bold text-black dark:text-white mb-6">
-                $199<span className="text-lg text-black dark:text-white">/month</span>
-              </p>
-              <ul className="space-y-3 mb-6 text-black dark:text-white">
-                <li className="flex items-center">
-                  <svg className="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  All Basic features
-                </li>
-                <li className="flex items-center">
-                  <svg className="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  1-on-1 tutoring
-                </li>
-                <li className="flex items-center">
-                  <svg className="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  Priority support
-                </li>
-              </ul>
-              <Link href="/signup" className="block text-center px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors">
-                Get Started
-              </Link>
-            </div>
-            <div className="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-100">
-              <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">Elite</h3>
-              <p className="text-4xl font-bold text-black dark:text-white mb-6">
-                $299<span className="text-lg text-black dark:text-white">/month</span>
-              </p>
-              <ul className="space-y-3 mb-6 text-black dark:text-white">
-                <li className="flex items-center">
-                  <svg className="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  All Premium features
-                </li>
-                <li className="flex items-center">
-                  <svg className="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  Personalized study plan
-                </li>
-                <li className="flex items-center">
-                  <svg className="w-5 h-5 text-green-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
-                  </svg>
-                  24/7 support
-                </li>
-              </ul>
-              <Link href="/signup" className="block text-center px-6 py-3 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition-colors">
-                Get Started
-              </Link>
-            </div>
+            {pricingPlans.map((plan) => (
+              <div
+                key={plan.name}
+                className={
+                  plan.highlighted
+                    ? "bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border-2 border-blue-600"
+                    : "bg-white dark:bg-gray-800 p-8 rounded-lg shadow-lg border border-gray-100"
+                }
+              >
+                <h3 className="text-2xl font-semibold mb-4 text-black dark:text-white">{plan.name}</h3>
+                <p className="text-4xl font-bold text-black dark:text-white mb-6">
+                  ${plan.price}
+                  <span className="text-lg text-black dark:text-white">/month</span>
+                </p>
+                <ul className="space-y-3 mb-6 text-black dark:text-white">
+                  {plan.features.map((feature) => (
+                    <li key={feature} className="flex items-center">
+                      <CheckIcon />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <Link
+                  href="/signup"
+                  className={
+                    plan.highlighted
+                      ? "block text-center px-6 py-3 bg-blue-600 text-white rounded-full hover:bg-blue-700 transition-colors"
+                      : "block text-center px-6 py-3 border border-blue-600 text-blue-600 rounded-full hover:bg-blue-50 transition-colors"
+                  }
+                >
+                  Get Started
+                </Link>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -351,24 +278,12 @@ export default function Home() {
         <div className="container mx-auto px-4">
           <h2 className="text-3xl font-bold text-center mb-12">Frequently Asked Questions</h2>
           <div className="max-w-3xl mx-auto space-y-6">
-            <div className="bg-white p-6 rounded-lg shadow-lg">
-              <h3 className="text-xl font-semibold mb-2">How long does the SAT preparation program take?</h3>
-              <p className="text-slate-600 dark:text-slate-300">
-                Our SAT program typically runs for 12 weeks, but the duration can be adjusted based on your target test date and current preparation level.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-lg">
-              <h3 className="text-xl font-semibold mb-2">What is included in the IELTS training program?</h3>
-              <p className="text-slate-600 dark:text-slate-300">
-                Our IELTS program includes comprehensive coverage of all four sections (Reading, Writing, Listening, Speaking), practice tests, and one-on-one speaking sessions.
-              </p>
-            </div>
-            <div className="bg-white p-6 rounded-lg shadow-lg">
-              <h3 className="text-xl font-semibold mb-2">Can I switch between different programs?</h3>
-              <p className="text-slate-600 dark:text-slate-300">
-                Yes, you can switch between programs or upgrade your plan at any time. Contact our support team for assistance with plan changes.
-              </p>
-            </div>
+            {faqs.map((faq) => (
+              <div key={faq.question} className="bg-white p-6 rounded-lg shadow-lg">
+                <h3 className="text-xl font-semibold mb-2">{faq.question}</h3>
+                <p className="text-slate-600 dark:text-slate-300">{faq.answer}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -1,5 +1,41 @@
 # Dev Log
 
+## 2026-12-09
+
+- Extracted the homepage's hardcoded marketing copy into typed data in
+  `app/home-content.ts` (`programs`, `pricingPlans`, `testimonials`,
+  `faqs`), and changed `app/page.tsx` to `.map()` over it instead of
+  repeating near-identical JSX per card - this was the biggest
+  remaining cleanup flagged in the 2026-12-07 entry below. The three
+  pricing cards also shared one SVG checkmark icon (`CheckIcon`)
+  instead of the same markup inlined nine times, and a `highlighted`
+  flag on the Premium plan now drives the one visual difference
+  between cards (filled vs. outline border/button) instead of that
+  being hand-duplicated per card. No rendered output changed - verified
+  with the existing `page.test.tsx`/`page-basepath.test.tsx` (which
+  assert on rendered link hrefs/text and still pass unmodified) plus a
+  `npm run build`. Added `home-content.test.ts` to guard the data
+  itself (non-empty sections, every plan has a positive price and at
+  least one feature, exactly one plan highlighted) since nothing else
+  would catch a bad edit there until the page silently rendered wrong.
+
+### Ideas for next time
+
+- The footer's "Quick Links"/"Community" labels still don't match the
+  header's `nav-links.ts` labels (e.g. "SAT Prep" vs. "SAT
+  Preparation"); worth deciding on one canonical label set if the
+  footer copy doesn't need to stay distinct.
+- Every nav/footer/CTA link on the site (`/sat`, `/ielts-prep`,
+  `/signup`, `/community/events`, etc.) points to a route that doesn't
+  exist yet - fine for a WIP single-page site, but worth tracking
+  which of these need real pages next, and in what order.
+- No CI job runs `npm run build` with `NODE_ENV=production` specifically,
+  which is the one thing that would have caught the basePath bug
+  mentioned below without reading the generated HTML by hand - worth
+  checking whether the existing `ci.yml` build step already sets that
+  (Next defaults `build` to production mode, so it likely does, but
+  it's worth confirming explicitly rather than assuming).
+
 ## 2026-12-07
 
 - Found and fixed a basePath bug affecting every internal link outside the
