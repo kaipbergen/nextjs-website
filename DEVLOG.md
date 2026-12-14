@@ -1,5 +1,44 @@
 # Dev Log
 
+## 2026-12-14
+
+- Fixed a class of link bugs flagged in the 2026-12-09 entry: the homepage
+  Programs cards linked to `/sat-prep`, `/ielts-prep`, `/admissions`, while
+  the header/footer already used `/sat`, `/ielts`, `/universities` for the
+  same topics, and the hero/final CTA linked to `/register` while the
+  pricing cards linked to `/signup` - two different placeholder routes per
+  destination, so only one of each pair would ever end up a real page.
+  Pointed the Programs hrefs at the canonical `nav-links.ts` routes and
+  unified the signup CTAs on `/signup`, with regression tests in
+  `home-content.test.ts` and `page.test.tsx` asserting they stay in sync.
+- Fixed the "Watch Demo" modal only closing via its own Close button -
+  Escape and clicking the backdrop (the usual ways users expect to dismiss
+  a modal) did nothing. Added both, with the inner panel stopping
+  propagation so a click inside it doesn't also close it, and gave the
+  panel `role="dialog"` for accessibility and testability.
+- Added `app/not-found.tsx`: previously every broken link on the site (all
+  of them, currently - see the 2026-12-07 entry) fell through to Next's
+  generic built-in 404 with no styling and no way back to the site. Now
+  renders inside the shared header/footer with a link back to the
+  homepage, replacing `out/404.html`'s default content.
+
+### Ideas for next time
+
+- Real pages still don't exist for any nav/footer/CTA route (`/sat`,
+  `/ielts`, `/universities`, `/community`, `/signup`, `/login`, etc.) -
+  worth picking one and building a real page end to end as the next
+  milestone, now that at least the placeholder links agree with each
+  other.
+- The footer's "Quick Links" labels ("SAT Preparation", "IELTS Training",
+  "University Guide") still read differently from the header's
+  `nav-links.ts` labels ("SAT Prep", "IELTS", "Universities") even though
+  both now point at the same routes - left alone since the footer's more
+  descriptive phrasing may be intentional, but worth a deliberate call
+  either way rather than accidental drift.
+- The demo video modal still has no focus trap and doesn't return focus to
+  the "Watch Demo" button on close - low-risk for a placeholder video, but
+  worth fixing before it holds real content.
+
 ## 2026-12-09
 
 - Extracted the homepage's hardcoded marketing copy into typed data in
