@@ -50,6 +50,22 @@ export default function Home() {
     }
   }, [darkMode]);
 
+  // Close the demo video modal on Escape - it previously only closed via
+  // its own "Close" button, which is a common accessibility/UX gap for
+  // modals.
+  useEffect(() => {
+    if (!showVideo) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setShowVideo(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [showVideo]);
+
   // Floating demo button component
   const FloatingButton = () => (
     <motion.button
@@ -77,8 +93,17 @@ export default function Home() {
 
       {/* Video Modal */}
       {showVideo && (
-        <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-75 z-50">
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg max-w-lg mx-4">
+        <div
+          className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-75 z-50"
+          onClick={() => setShowVideo(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Demo Video"
+            className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg max-w-lg mx-4"
+            onClick={(event) => event.stopPropagation()}
+          >
             <h2 className="text-2xl font-bold mb-4 text-black dark:text-white">Demo Video</h2>
             {/* Replace this placeholder with your actual video player or iframe */}
             <div className="w-full h-64 bg-gray-300 flex items-center justify-center">

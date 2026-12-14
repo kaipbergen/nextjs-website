@@ -25,6 +25,22 @@ describe("Home page", () => {
     }
   });
 
+  it("closes the demo video modal on Escape, on backdrop click, but not on a click inside it", () => {
+    render(<Home />);
+
+    fireEvent.click(screen.getByRole("button", { name: /watch demo/i }));
+    fireEvent.click(screen.getByRole("dialog", { name: "Demo Video" }));
+    expect(screen.getByRole("dialog", { name: "Demo Video" })).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(screen.queryByRole("dialog", { name: "Demo Video" })).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /watch demo/i }));
+    const backdrop = screen.getByRole("dialog", { name: "Demo Video" }).parentElement as HTMLElement;
+    fireEvent.click(backdrop);
+    expect(screen.queryByRole("dialog", { name: "Demo Video" })).not.toBeInTheDocument();
+  });
+
   it("does not render stray markdown code-fence artifacts", () => {
     const { container } = render(<Home />);
     expect(container.textContent).not.toMatch(/```/);
