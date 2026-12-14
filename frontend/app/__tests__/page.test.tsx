@@ -11,6 +11,20 @@ describe("Home page", () => {
     ).toBeInTheDocument();
   });
 
+  it("sends every signup-flavored CTA to the same route", () => {
+    // Regression test: the hero and final CTA used to link to /register
+    // while the pricing cards linked to /signup - two different placeholder
+    // routes for what is the same "start signing up" action.
+    render(<Home />);
+    const ctaNames = ["Get Started Free", "Start Free Trial"];
+    for (const name of ctaNames) {
+      expect(screen.getByRole("link", { name })).toHaveAttribute("href", "/signup");
+    }
+    for (const link of screen.getAllByRole("link", { name: "Get Started" })) {
+      expect(link).toHaveAttribute("href", "/signup");
+    }
+  });
+
   it("does not render stray markdown code-fence artifacts", () => {
     const { container } = render(<Home />);
     expect(container.textContent).not.toMatch(/```/);

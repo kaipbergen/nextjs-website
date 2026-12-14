@@ -8,24 +8,29 @@ export interface Program {
   href: string;
 }
 
+// Hrefs here intentionally match `primaryNavLinks` in nav-links.ts (/sat,
+// /ielts, /universities): these cards used to link to their own
+// almost-but-not-quite routes (/sat-prep, /ielts-prep, /admissions), so the
+// header and the homepage pointed at two different placeholder pages for the
+// same destination. See home-content.test.ts for the regression check.
 export const programs: Program[] = [
   {
     title: "SAT Preparation",
     description:
       "Comprehensive SAT prep program with practice tests, video lessons, and personalized study plans.",
-    href: "/sat-prep",
+    href: "/sat",
   },
   {
     title: "IELTS Training",
     description:
       "Expert-led IELTS preparation covering all sections with mock tests and speaking practice.",
-    href: "/ielts-prep",
+    href: "/ielts",
   },
   {
     title: "University Admissions",
     description:
       "End-to-end support for university applications, including essay reviews and interview prep.",
-    href: "/admissions",
+    href: "/universities",
   },
 ];
 

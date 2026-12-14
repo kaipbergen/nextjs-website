@@ -16,11 +16,11 @@ describe("Home page under a basePath deployment", () => {
 
     expect(screen.getByRole("link", { name: "Get Started Free" })).toHaveAttribute(
       "href",
-      "/nextjs-website/register"
+      "/nextjs-website/signup"
     );
     expect(screen.getAllByRole("link", { name: "Learn More →" })[0]).toHaveAttribute(
       "href",
-      "/nextjs-website/sat-prep"
+      "/nextjs-website/sat"
     );
     expect(screen.getAllByRole("link", { name: "Get Started" })[0]).toHaveAttribute(
       "href",
@@ -28,7 +28,7 @@ describe("Home page under a basePath deployment", () => {
     );
     expect(screen.getByRole("link", { name: "Start Free Trial" })).toHaveAttribute(
       "href",
-      "/nextjs-website/register"
+      "/nextjs-website/signup"
     );
   });
 
