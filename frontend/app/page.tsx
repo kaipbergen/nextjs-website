@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import CountUp from "react-countup";
 import { HiPlay, HiMoon, HiSun } from "react-icons/hi";
 import "swiper/css";
@@ -16,10 +16,47 @@ const CheckIcon = () => (
   </svg>
 );
 
+// Declared outside Home so they keep a stable component identity across
+// re-renders. Defined inside the component body (as they previously were),
+// React treats them as a brand new component type on every render and
+// unmounts/remounts the whole subtree - which silently drops the "Watch
+// Demo" button's DOM node (and the ref/focus state attached to it) every
+// time Home re-renders, e.g. on every scroll event.
+function FloatingButton({
+  onClick,
+  buttonRef,
+}: {
+  onClick: () => void;
+  buttonRef: React.Ref<HTMLButtonElement>;
+}) {
+  return (
+    <motion.button
+      ref={buttonRef}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+      className="fixed bottom-8 right-8 bg-blue-600 text-white px-6 py-3 rounded-full shadow-lg z-50"
+      onClick={onClick}
+    >
+      <HiPlay className="inline-block mr-2" /> Watch Demo
+    </motion.button>
+  );
+}
+
+function ScrollProgressBar({ progress }: { progress: number }) {
+  return (
+    <motion.div
+      className="fixed top-0 left-0 right-0 h-1 bg-blue-600 z-50"
+      style={{ width: `${progress}%` }}
+    />
+  );
+}
+
 export default function Home() {
   const [darkMode, setDarkMode] = useState<boolean>(false);
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [showVideo, setShowVideo] = useState(false);
+  const watchDemoButtonRef = useRef<HTMLButtonElement>(null);
+  const videoModalRef = useRef<HTMLDivElement>(null);
 
   // Handle scroll progress
   useEffect(() => {
@@ -52,9 +89,14 @@ export default function Home() {
 
   // Close the demo video modal on Escape - it previously only closed via
   // its own "Close" button, which is a common accessibility/UX gap for
-  // modals.
+  // modals. Also move focus into the modal when it opens and back to the
+  // "Watch Demo" button when it closes, so keyboard users land somewhere
+  // sensible instead of losing their place on the page.
   useEffect(() => {
     if (!showVideo) return;
+
+    videoModalRef.current?.focus();
+    const watchDemoButton = watchDemoButtonRef.current;
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
@@ -63,33 +105,16 @@ export default function Home() {
     };
 
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+      watchDemoButton?.focus();
+    };
   }, [showVideo]);
-
-  // Floating demo button component
-  const FloatingButton = () => (
-    <motion.button
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
-      className="fixed bottom-8 right-8 bg-blue-600 text-white px-6 py-3 rounded-full shadow-lg z-50"
-      onClick={() => setShowVideo(true)}
-    >
-      <HiPlay className="inline-block mr-2" /> Watch Demo
-    </motion.button>
-  );
-
-  // Scroll progress bar component
-  const ScrollProgressBar = () => (
-    <motion.div
-      className="fixed top-0 left-0 right-0 h-1 bg-blue-600 z-50"
-      style={{ width: `${scrollProgress}%` }}
-    />
-  );
 
   return (
     <div className={`w-full ${darkMode ? "dark" : ""}`}>
-      <ScrollProgressBar />
-      <FloatingButton />
+      <ScrollProgressBar progress={scrollProgress} />
+      <FloatingButton buttonRef={watchDemoButtonRef} onClick={() => setShowVideo(true)} />
 
       {/* Video Modal */}
       {showVideo && (
@@ -98,10 +123,12 @@ export default function Home() {
           onClick={() => setShowVideo(false)}
         >
           <div
+            ref={videoModalRef}
             role="dialog"
             aria-modal="true"
             aria-label="Demo Video"
-            className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg max-w-lg mx-4"
+            tabIndex={-1}
+            className="bg-white dark:bg-gray-800 p-6 rounded-lg shadow-lg max-w-lg mx-4 outline-none"
             onClick={(event) => event.stopPropagation()}
           >
             <h2 className="text-2xl font-bold mb-4 text-black dark:text-white">Demo Video</h2>

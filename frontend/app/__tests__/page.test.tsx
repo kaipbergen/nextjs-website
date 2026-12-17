@@ -41,6 +41,21 @@ describe("Home page", () => {
     expect(screen.queryByRole("dialog", { name: "Demo Video" })).not.toBeInTheDocument();
   });
 
+  it("moves focus into the demo modal on open and back to the trigger button on close", () => {
+    // Regression test: the modal previously left focus wherever it was
+    // (on the "Watch Demo" button) instead of moving it into the dialog,
+    // and never returned it anywhere on close - a keyboard user closing
+    // the modal would lose their place on the page.
+    render(<Home />);
+
+    const trigger = screen.getByRole("button", { name: /watch demo/i });
+    fireEvent.click(trigger);
+    expect(screen.getByRole("dialog", { name: "Demo Video" })).toHaveFocus();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(trigger).toHaveFocus();
+  });
+
   it("does not render stray markdown code-fence artifacts", () => {
     const { container } = render(<Home />);
     expect(container.textContent).not.toMatch(/```/);

@@ -1,5 +1,48 @@
 # Dev Log
 
+## 2026-12-17
+
+- Built `/sat` as the first real page behind the nav/footer/CTA links that
+  have pointed at placeholder routes since the 2026-12-07 entry: a hero,
+  a curriculum breakdown (Reading & Writing / Math / Practice Tests), a
+  "what's included" list, and an SAT-specific FAQ, with both CTAs routed
+  to the shared `/signup` route. Content lives in `app/sat/sat-content.ts`
+  (same data-not-JSX pattern as `home-content.ts`), with `sat-page.test.tsx`
+  covering the hero, each curriculum/FAQ entry, and the CTA hrefs. Picked
+  `/sat` specifically since it's first in `nav-links.ts` and the homepage's
+  Programs section already links to it.
+- Fixed the demo video modal not managing focus: opening it left focus on
+  whatever had it before (often nowhere useful), and closing it - via
+  Close, Escape, or the backdrop - didn't return focus anywhere, so a
+  keyboard user lost their place on the page. Now focus moves into the
+  dialog on open and back to the "Watch Demo" button on close.
+  While wiring up the "return focus to the trigger" ref, found the actual
+  reason it initially didn't work in tests: `FloatingButton` and
+  `ScrollProgressBar` were defined *inside* `Home`'s render body, so React
+  saw a new component type on every re-render (including every scroll
+  event) and remounted that whole subtree each time - silently dropping
+  any ref or DOM state attached to it. Hoisted both to module scope as
+  the actual fix; the focus-return behavior only works because of this.
+- Did not implement full Tab-key focus trapping for the modal - it
+  currently holds exactly one focusable control (Close), so there's
+  nothing to usefully trap yet, and a generic trap is hard to verify with
+  a real regression test in jsdom (which doesn't model native Tab focus
+  movement). Worth adding once the modal holds more than one control.
+
+### Ideas for next time
+
+- Real pages still only exist for `/` and `/sat`; `/ielts`, `/universities`,
+  `/community`, `/signup`, `/login`, etc. are still placeholder routes -
+  `/sat` can serve as the template (hero, content sections, shared FAQ
+  pattern, CTA to `/signup`) for building the next one.
+- The footer's "Quick Links" labels still read differently from the
+  header's `nav-links.ts` labels, as called out in the 2026-12-14 entry -
+  still unresolved, still worth a deliberate call either way.
+- Revisit the demo modal's focus trap once it holds more than a single
+  control (e.g. a real embedded video player with its own controls) -
+  Tab/Shift+Tab should cycle within the dialog instead of escaping to
+  content behind it.
+
 ## 2026-12-14
 
 - Fixed a class of link bugs flagged in the 2026-12-09 entry: the homepage
